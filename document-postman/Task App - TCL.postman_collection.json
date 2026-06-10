@@ -1,0 +1,827 @@
+{
+  "info": {
+    "_postman_id": "0b5e13b0-48ed-4268-92de-10b781ff9b18",
+    "name": "Task App - TCL",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "32294884"
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const responseData = pm.response.json();\r",
+                  "\r",
+                  "// Cek apakah statusnya true dan token ada\r",
+                  "if (responseData.status === true && responseData.data.access_token) {\r",
+                  "\r",
+                  "    pm.environment.set(\"token\", responseData.data.access_token);\r",
+                  "    pm.environment.set(\"refresh_token\", responseData.data.refresh_token);\r",
+                  "    console.log(\"Token berhasil disimpan!\");\r",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"email\": \"user@example.com\",\r\n  \"password\": \"password123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Login - Success",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"email\": \"daffa@example.com\",\r\n  \"password\": \"Password123\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/auth/login",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 10 Jun 2026 08:22:53 GMT"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "316"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"status\": true,\n    \"message\": \"Login berhasil\",\n    \"data\": {\n        \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImRhZmZhQGV4YW1wbGUuY29tIiwiZXhwIjoxNzgxMTY2MTczLCJpYXQiOjE3ODEwNzk3NzMsInVzZXJfaWQiOjJ9.JqyjtQE0dP60RiGmhtEZd73Iyv18s4yVwoKTPF0nGmc\",\n        \"user\": {\n            \"email\": \"daffa@example.com\",\n            \"id\": 2,\n            \"name\": \"daffa\",\n            \"role\": \"user\"\n        }\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"name\": \"daffa\",\r\n  \"email\": \"daffa@example.com\",\r\n  \"password\": \"Password123\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/register",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Register - Success",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"name\": \"daffa\",\r\n  \"email\": \"daffa@example.com\",\r\n  \"password\": \"Password123\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/auth/register",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "register"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 10 Jun 2026 08:21:49 GMT"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "118"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"status\": true,\n    \"message\": \"Register berhasil\",\n    \"data\": {\n        \"email\": \"daffa@example.com\",\n        \"id\": 2,\n        \"name\": \"daffa\",\n        \"role\": \"user\"\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": " {\r\n    \"refresh_token\": \"{{refresh_token}}\"\r\n  }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/logout",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "logout"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Logout",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": " {\r\n    \"refresh_token\": \"{{refresh_token}}\"\r\n  }",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/auth/logout",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "logout"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 10 Jun 2026 11:37:00 GMT"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "55"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"status\": true,\n    \"message\": \"Logout berhasil\",\n    \"data\": null\n}"
+            }
+          ]
+        },
+        {
+          "name": "Refresh",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const responseData = pm.response.json();\r",
+                  "\r",
+                  "// Cek apakah statusnya true dan token ada\r",
+                  "if (responseData.status === true && responseData.data.access_token) {\r",
+                  "\r",
+                  "    pm.environment.set(\"token\", responseData.data.access_token);\r",
+                  "    console.log(\"Token berhasil disimpan!\");\r",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": " {\r\n    \"refresh_token\": \"{{refresh_token}}\"\r\n  }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/refresh",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "refresh"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Refresh",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": " {\r\n    \"refresh_token\": \"{{refresh_token}}\"\r\n  }",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/auth/refresh",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "refresh"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 10 Jun 2026 11:50:10 GMT"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "276"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"status\": true,\n    \"message\": \"Refresh token berhasil\",\n    \"data\": {\n        \"access_token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6InVzZXJAZXhhbXBsZS5jb20iLCJleHAiOjE3ODEwOTMxMTAsImlhdCI6MTc4MTA5MjIxMCwicm9sZSI6InVzZXIiLCJ1c2VyX2lkIjoyfQ.njdnXviytQbTYisiatVrtUjtacO3UvDbbAqel_Cj-gs\"\n    }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Profile",
+      "item": [
+        {
+          "name": "Get Profile",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/profile",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "profile"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Get Profile - Success",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/profile",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "profile"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 10 Jun 2026 08:34:30 GMT"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "117"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"status\": true,\n    \"message\": \"Berhasil mengakses profile\",\n    \"data\": {\n        \"email\": \"daffa@example.com\",\n        \"role\": \"user\",\n        \"user_id\": 2\n    }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Task",
+      "item": [
+        {
+          "name": "Get Task User",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/tasks?page=3&limit=5",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tasks"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "3"
+                },
+                {
+                  "key": "limit",
+                  "value": "5"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Get Task User - Success",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/tasks?page=3&limit=5",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "tasks"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "3"
+                    },
+                    {
+                      "key": "limit",
+                      "value": "5"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 10 Jun 2026 09:30:21 GMT"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "1200"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"status\": true,\n    \"message\": \"Berhasil mengambil data task\",\n    \"data\": {\n        \"pagination\": {\n            \"limit\": 5,\n            \"page\": 3,\n            \"total\": 15,\n            \"total_page\": 3\n        },\n        \"search\": \"\",\n        \"tasks\": [\n            {\n                \"id\": 17,\n                \"user_id\": 5,\n                \"title\": \"Menguji delete task\",\n                \"description\": \"Memastikan task bisa dihapus oleh pemiliknya\",\n                \"status\": \"Pending\",\n                \"created_at\": \"2026-06-10T16:21:57+07:00\",\n                \"updated_at\": \"2026-06-10T16:21:57+07:00\"\n            },\n            {\n                \"id\": 18,\n                \"user_id\": 5,\n                \"title\": \"Menulis dokumentasi endpoint\",\n                \"description\": \"Mencatat route, request body, dan contoh response\",\n                \"status\": \"Pending\",\n                \"created_at\": \"2026-06-10T16:21:57+07:00\",\n                \"updated_at\": \"2026-06-10T16:21:57+07:00\"\n            },\n            {\n                \"id\": 19,\n                \"user_id\": 5,\n                \"title\": \"Menjalankan go vet\",\n                \"description\": \"Memeriksa potensi masalah umum di kode Go\",\n                \"status\": \"Pending\",\n                \"created_at\": \"2026-06-10T16:21:57+07:00\",\n                \"updated_at\": \"2026-06-10T16:21:57+07:00\"\n            },\n            {\n                \"id\": 5,\n                \"user_id\": 5,\n                \"title\": \"Belajar Golang\",\n                \"description\": \"Memahami controller, model, dan route\",\n                \"status\": \"Pending\",\n                \"created_at\": \"2026-06-10T16:15:33+07:00\",\n                \"updated_at\": \"2026-06-10T16:15:33+07:00\"\n            },\n            {\n                \"id\": 6,\n                \"user_id\": 5,\n                \"title\": \"Membuat pagination\",\n                \"description\": \"Menambahkan page, limit, dan search\",\n                \"status\": \"Done\",\n                \"created_at\": \"2026-06-10T16:15:33+07:00\",\n                \"updated_at\": \"2026-06-10T16:15:33+07:00\"\n            }\n        ]\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Task User - Detail",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/tasks/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tasks",
+                "1"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Get Task User - Detail - Success",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/tasks/1",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "tasks",
+                    "1"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 10 Jun 2026 08:38:17 GMT"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "311"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"status\": true,\n    \"message\": \"Berhasil mengambil detail task\",\n    \"data\": {\n        \"id\": 1,\n        \"user_id\": 2,\n        \"title\": \"Mengerjakan Technical Test\",\n        \"description\": \"Membuat backend REST API dengan Golang, Gin, MySQL, JWT, dan migration\",\n        \"status\": \"Pending\",\n        \"created_at\": \"2026-06-10T15:37:44+07:00\",\n        \"updated_at\": \"2026-06-10T15:37:44+07:00\"\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Store Task",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"Mengerjakan Technical Test\",\r\n  \"description\": \"Membuat backend REST API dengan Golang, Gin, MySQL, JWT, dan migration\",\r\n  \"status\": \"Pending\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/tasks",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tasks"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Store Task - Success",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"title\": \"Mengerjakan Technical Test\",\r\n  \"description\": \"Membuat backend REST API dengan Golang, Gin, MySQL, JWT, dan migration\",\r\n  \"status\": \"Pending\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/tasks",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "tasks"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 10 Jun 2026 08:37:44 GMT"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "309"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"status\": true,\n    \"message\": \"Task berhasil dibuat\",\n    \"data\": {\n        \"id\": 1,\n        \"user_id\": 2,\n        \"title\": \"Mengerjakan Technical Test\",\n        \"description\": \"Membuat backend REST API dengan Golang, Gin, MySQL, JWT, dan migration\",\n        \"status\": \"Pending\",\n        \"created_at\": \"2026-06-10T15:37:44.254+07:00\",\n        \"updated_at\": \"2026-06-10T15:37:44.254+07:00\"\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update Task",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"Mengerjakan Technical Test\",\r\n  \"description\": \"REST API user login JWT dan task sudah selesai dibuat\",\r\n  \"status\": \"Done\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/tasks/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tasks",
+                "1"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Update Task - Success",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"title\": \"Mengerjakan Technical Test\",\r\n  \"description\": \"REST API user login JWT dan task sudah selesai dibuat\",\r\n  \"status\": \"Done\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{base_url}}/tasks/1",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "tasks",
+                    "1"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 10 Jun 2026 08:39:36 GMT"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "287"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"status\": true,\n    \"message\": \"Task berhasil diupdate\",\n    \"data\": {\n        \"id\": 1,\n        \"user_id\": 2,\n        \"title\": \"Mengerjakan Technical Test\",\n        \"description\": \"REST API user login JWT dan task sudah selesai dibuat\",\n        \"status\": \"Done\",\n        \"created_at\": \"2026-06-10T15:37:44+07:00\",\n        \"updated_at\": \"2026-06-10T15:39:36.187+07:00\"\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Delete Task",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/tasks/1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "tasks",
+                "1"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Delete Task - Suceess",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{base_url}}/tasks/1",
+                  "host": [
+                    "{{base_url}}"
+                  ],
+                  "path": [
+                    "tasks",
+                    "1"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 10 Jun 2026 08:40:14 GMT"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "61"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"status\": true,\n    \"message\": \"Task berhasil dihapus\",\n    \"data\": null\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
